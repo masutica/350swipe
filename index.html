@@ -135,7 +135,7 @@ dr.addEventListener('contextmenu',e=>e.preventDefault());
 let ek=null;
 function openImg(){const c=queue[pos];if(!c||busy)return;ek=key(c);const t=itx(c);
  $('#ie').innerHTML=`<div class="row"><b style="flex:1">核心イメージ</b><button id="iec">閉じる</button></div><div style="margin-top:10px"><div class="w">${esc(c.w)}</div>${c.k?`<div class="kj">${esc(c.k)}</div>`:''}${mlist(c)}</div><h3>イメージ（30字まで）</h3><textarea id="iet" maxlength="30" placeholder="例：ふっと心に浮かぶ感じ">${esc(t)}</textarea><div class="row"><span class="s" id="iel">${[...t].length}/30</span><span style="flex:1"></span><button id="ied">消去</button></div>`;
- $('#ie').hidden=false}
+ $('#ie').hidden=false;const ta=$('#iet');ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}
 function closeImg(){flushI();$('#ie').hidden=true;const c=queue[pos],b=$('#ib');if(c&&b){const t=itx(c);b.className='ib'+(t?' on':'');b.textContent=t?t:'＋イメージ'}ek=null}
 function setImg(v){if(ek==null)return;if(v)img[ek]=v;else delete img[ek];saveImgLater()}
 $('#ie').addEventListener('input',e=>{if(e.target.id!='iet')return;const v=e.target.value;setImg(v);$('#iel').textContent=[...v].length+'/30'});
